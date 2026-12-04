@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncBoard · Lluvia de ideas</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><span>▦</span> SyncBoard</a>
+    <span id="status" role="status">Conectando…</span>
+  </header>
+  <main id="lobby">
+    <section class="intro">
+      <p class="eyebrow">LIENZO COLABORATIVO</p>
+      <h1>Las ideas<br>van al tablero<span>.</span></h1>
+      <p>Anota, mueve y organiza ideas con tu equipo en tiempo real.</p>
+      <div class="sample" aria-hidden="true"><span>¿Qué queremos probar?</span><span>Una idea por nota</span></div>
+    </section>
+    <form id="entry">
+      <h2>Entra a una sala</h2>
+      <label>Tu nombre<input id="name" autocomplete="nickname" maxlength="28" required></label>
+      <label>Código de sala<input id="code" maxlength="6" spellcheck="false" placeholder="Ej. 3F816C"></label>
+      <button id="join" type="submit" disabled>Entrar con código</button>
+      <button id="create" type="submit" class="secondary" disabled>Crear sala</button>
+      <p id="entry-error" class="feedback" role="alert"></p>
+    </form>
+  </main>
+  <main id="workspace" hidden>
+    <section class="room">
+      <div><p class="eyebrow">LLUVIA DE IDEAS</p><h1>Tablero de la sala</h1></div>
+      <div class="room-actions"><button id="room-code" class="secondary" type="button"></button><a href="/">Salir</a></div>
+    </section>
+    <div class="layout">
+      <section class="surface" aria-label="Lienzo">
+        <form id="note-form">
+          <input id="note-text" aria-label="Texto de la nota" placeholder="Escribe una idea…" maxlength="120" required>
+          <select id="note-color" aria-label="Color de la nota">
+            <option value="yellow">Amarillo</option><option value="green">Verde</option>
+            <option value="blue">Azul</option><option value="pink">Rosa</option>
+          </select>
+          <button type="submit">Añadir nota</button>
+          <button id="remove" class="secondary" type="button" disabled>Eliminar</button>
+        </form>
+        <div class="board-scroll">
+          <div id="canvas" aria-label="Tablero de notas">
+            <div id="notes"></div>
+            <div id="cursors" aria-hidden="true"></div>
+            <p id="empty">Añade una nota para empezar.</p>
+          </div>
+        </div>
+        <footer><span id="feedback" role="status">Arrastra una nota para moverla.</span><span id="version"></span></footer>
+      </section>
+      <aside>
+        <section><h2>En la sala</h2><ul id="users"></ul></section>
+        <section><h2>Actividad</h2><ol id="history"></ol></section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
