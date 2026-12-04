@@ -9,7 +9,7 @@ SyncBoard es un tablero de lluvia de ideas. Una persona crea la sala y comparte 
 Requiere Node.js 22 o posterior y npm.
 
 ```bash
-git clone https://github.com/Daniel-TL03/syncboard-reto.git
+git clone https://github.com/DaywinJC/syncboard-reto.git
 cd syncboard-reto
 npm ci
 npm test
